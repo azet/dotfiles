@@ -513,7 +513,7 @@ bindkey '^X^R' fzf-history-widget-accept
 
 
 ## fzf & tmux
-[[ -z "${TMUX}" ]] || alias fzf='fzf-tmux -x5 -h "55%" -w "65%" --padding=1 --border=rounded --margin=0,1 --info=right --separator== --scrollbar=↓ --select-1 --exit-0'
+[[ -z "${TMUX}" ]] || alias fzf='fzf-tmux -x5 -h "65%" -w "85%" --padding=1 --border=rounded --margin=0,1 --info=right --separator== --scrollbar=↓ --select-1 --exit-0'
 
 
 ## fzf completion options XXX/TODO(azet): needs to be tested
@@ -521,7 +521,7 @@ export FZF_COMPLETION_AUTO_COMMON_PREFIX=true
 export FZF_COMPLETION_AUTO_COMMON_PREFIX_PART=true
 
 ## fzf default opts
-export FZF_DEFAULT_OPTS="--layout=reverse --info=inline --border=vertical --margin=1 --padding=1 --style full --preview 'fzf-preview.sh {}' \
+export FZF_DEFAULT_OPTS="--layout=reverse --info=inline --border=vertical --margin=1 --padding=1 --style full --tiebreak=index --preview 'fzf-preview.sh {}' \
                          --bind 'focus:transform-header:file --brief {}' --bind 'f1:execute(vim {}),f2:execute-silent(cat {} | pbcopy)+abort'"
 
 ## fzf-tab znap

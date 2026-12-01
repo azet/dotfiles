@@ -182,6 +182,7 @@ alias more=less
 ## spotify
 alias spotify='${__dot_alias_path}/spotify.zsh'
 
-alias fzf='fzf -d 75%'
+## fzf
+alias fzft='tmux select-pane -U ; fzf-tmux -u -d 65%'
 
 #EOF

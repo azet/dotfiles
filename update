@@ -8,14 +8,14 @@ source lib/os.inc
 source bootstrap.conf
 
 ## Main update routine
-git pull --all --progress -q
+git pull --all --progress 
 
 echo "-------------------------------------------------------"
 git show --oneline --pretty HEAD@{0}
 echo "-------------------------------------------------------"
 
-git verify-commit HEAD@{0} &>/dev/null || exit 1
-printf "\n >> signature on commit verified.\n\n"
+#git verify-commit HEAD@{0}
+#printf "\n >> signature on commit verified.\n\n"
 
 items=$(git diff --name-only HEAD@{1} HEAD@{0})
 blacklist=(.gitignore .gitmodules)
