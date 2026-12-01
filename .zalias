@@ -3,7 +3,7 @@
 # > to be sourced from rc
 
 ## navigation
-alias ll='ls -larthik'
+alias ll='ls -larthiok'
 alias l=ll
 alias la=ll
 alias lsgrep=lgrep
@@ -178,5 +178,7 @@ alias more=less
   esac
 }
 
+## spotify
+alias spotify='${__dot_alias_path}/spotify.zsh'
 
 #EOF

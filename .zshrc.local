@@ -302,7 +302,7 @@ function detect_distro() {
 export __dot_operating_system="$(detect_os)"
 export __dot_os_distribution="$(detect_distro)"
 export __dot_foreign_path="${HOME}/dotfiles/foreign"
-
+export __dot_alias_path="${HOME}/dotfiles/aliases"
 
 # prezto in case of prezto only operation (znap preferred as of 2026)
 #zstyle ':prezto:load' pmodule 'environment' 'terminal' 'archive' 'command-not-found' 'homebrew' 'osx' 'python' 'rsync' 'screen' 'tmux' 'ssh' 'utility'
@@ -521,7 +521,7 @@ export FZF_COMPLETION_AUTO_COMMON_PREFIX=true
 export FZF_COMPLETION_AUTO_COMMON_PREFIX_PART=true
 
 ## fzf default opts
-export FZF_DEFAULT_OPTS="--layout=reverse --info=inline --border=rounded --margin=1 --padding=1 --style full --preview 'fzf-preview.sh {}' \
+export FZF_DEFAULT_OPTS="--layout=reverse --info=inline --border=vertical --margin=1 --padding=1 --style full --preview 'fzf-preview.sh {}' \
                          --bind 'focus:transform-header:file --brief {}' --bind 'f1:execute(vim {}),f2:execute-silent(cat {} | pbcopy)+abort'"
 
 ## fzf-tab znap
@@ -582,6 +582,9 @@ zstyle ':completion::*:git::git,add,*' fzf-completion-opts --preview='git -c col
     alias fzfvault='${__dot_foreign_path}/dotfiles-recoberger-fzf.local/.local/bin/fzfvault'
 }
 
+
+
+## zoxide
 # use z aka zoxide if available
 [[ "$(zoxide &>/dev/null)" ]] && source (zoxide init zsh)
 
