@@ -182,4 +182,6 @@ alias more=less
 ## spotify
 alias spotify='${__dot_alias_path}/spotify.zsh'
 
+alias fzf='fzf -d 75%'
+
 #EOF

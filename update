@@ -14,8 +14,8 @@ echo "-------------------------------------------------------"
 git show --oneline --pretty HEAD@{0}
 echo "-------------------------------------------------------"
 
-#git verify-commit HEAD@{0} &>/dev/null || exit 1
-#printf "\n >> signature on commit verified.\n\n"
+git verify-commit HEAD@{0} &>/dev/null || exit 1
+printf "\n >> signature on commit verified.\n\n"
 
 items=$(git diff --name-only HEAD@{1} HEAD@{0})
 blacklist=(.gitignore .gitmodules)
@@ -27,8 +27,8 @@ blacklist=(.gitignore .gitmodules)
   done ; echo
 
 [[ $(is_os?) == "macosx" ]] && {
-  brew update -q --auto-update 
-  brew upgrade -gvi --ask --require-sha
+  brew update -q --auto-update
+  brew upgrade -gvi --require-sha
   brew cleanup -sv
   brew doctor -vDd
 }
