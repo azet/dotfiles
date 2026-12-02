@@ -496,6 +496,21 @@ done
 [[ -f "${__dot_foreign_path}/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && \
 	source "${__dot_foreign_path}/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
+
+function mux-attach() {
+    if [[ $1 == "" ]]; then
+        PERCOL=percol
+    else
+        PERCOL="percol --query $1"
+    fi
+
+    sessions=$(tmux ls)
+    [ $? -ne 0 ] && return
+
+    session=$(echo $sessions | eval $PERCOL | cut -d : -f 1)""
+    [[ -n "$session" ]] && tmux att -t $session
+} ; alias attach='mux-attach'
+
 # fzf
 ## fzf interation
 __fzf_path=($(whereis -b fzf))
