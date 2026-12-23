@@ -1,5 +1,16 @@
 #!/usr/bin/env bash
 
+#
+# universal usable functions and wrappers
+# to ease handling of every-day tasks in an
+# OS and distribution/version/upgrade level
+# independent fashion.
+#
+# formerly part of >> .zshrc.local <<
+#
+# !! file to be sourced from .zshrc.local !!
+#
+
 declare __WHI=$(tput setaf 7)
 declare __BLU=$(tput setaf 4)
 declare __RED=$(tput setaf 1)
@@ -18,14 +29,19 @@ declare EXI="$__RED $__BOL"
   # } || ( printf "${ERR}! cant process/unpack bar script !! BUT CONTINUING !!\n${RST}" )
 #}
 
-function is_excluded?() {
-  for file in ${__excl_files}; do
+function is_excluded() {
+  for file in "${__excl_files}"; do
     [[ ${file} == *${files}* ]] && return 1
   done
   return 0
 }
 
-function is_os?() {
+# userland-agnostic OS and distro detection.
+# comes in handy sometimes e.g. with minimal
+# installations there's no `lsb_release` etc..
+# globals relating to dotfiles
+
+function is_os() {
   case $(uname) in
   *Linux*)  printf "linux"   ;;
   *Darwin*) printf "macosx"  ;;
@@ -35,7 +51,8 @@ function is_os?() {
   return
 }
 
-function is_distro?() {
+function is_distro() {
+  [[ -f "/etc/*release*" ]] || return 1
   case $(< "/etc/*release*") in
   *Debian* | *Ubuntu*)
     printf "debian"
@@ -59,10 +76,11 @@ function install_pkgs() {
   *Darwin*)
     brew install ${__pkg_macosx_homebrew} || exit 1
     brew upgrade --require-sha
-    brew update 
+    brew update
     brew cleanup -s
     brew doctor
   ;;
   esac
 }
 
+#EOF
