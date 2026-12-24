@@ -288,16 +288,16 @@ export __dot_os_distribution="$(is_distro)"
 export __dot_foreign_path="${HOME}/dotfiles/foreign"
 export __dot_alias_path="${HOME}/dotfiles/aliases"
 
-
 # completion of foreign/3rd party software for zsh
-
-
 [[ -f "${HOME}/.local/comp.*" ]] && {
-  for comp in "${HOME}/.local/comp.*"; do
-    echo $comp
+  for comp in ${HOME}/.local/comp.*; do
+    source "${comp}"
   done
 }
 
+ZSH_AUTOSUGGEST_ACCEPT_WIDGETS=()
+ZSH_AUTOSUGGEST_PARTIAL_ACCEPT_WIDGETS=()
+ZSH_AUTOSUGGEST_EXECUTE_WIDGETS=()
 
 # prezto in case of prezto only operation (znap preferred as of 2026)
 #zstyle ':prezto:load' pmodule 'environment' 'terminal' 'archive' 'command-not-found' 'homebrew' 'osx' 'python' 'rsync' 'screen' 'tmux' 'ssh' 'utility'

@@ -185,4 +185,9 @@ alias spotify='${__dot_alias_path}/spotify.zsh'
 ## fzf
 alias fzft='tmux select-pane -U ; fzf-tmux -u -d 65%'
 
+{ [[ -d .git ]] && echo .git || git rev-parse --git-dir > /dev/null 2>&1 } \
+                                  && \
+   alias report=git-author-report && \
+   alias git-report=report
+
 #EOF

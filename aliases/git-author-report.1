@@ -1,0 +1,69 @@
+.TH GIT-AUTHOR-REPORT 1 "2026-12-24" "dotfiles" "User Commands"
+.SH NAME
+git-author-report \- print a Git commit report by author
+.SH SYNOPSIS
+.B git-author-report.lua
+.RI [ \-h | \-\-help | \-m | \-\-manpage | \-\-man ]
+.RI [ AUTHOR_EMAIL | COMMIT_HASH ]
+.PP
+.B git-author-report.lua --fzf
+.RI [ COMMIT_HASH ]
+.SH DESCRIPTION
+.B git-author-report.lua
+prints commits by Aaron Zauner for the current month from all Git refs.
+Each calendar day is checked, including weekends. Commit subjects are
+truncated to 45 Unicode characters; author names and emails follow at the
+next terminal tab stop.
+.PP
+An optional positional argument can replace the default author filter.
+An email address filters by author email; a short or full hexadecimal
+commit hash displays that commit if it falls in the report's date range.
+Filtered reports show a detailed commit box with branch membership, signing
+status, sign-off trailers, full message, and changed files.
+.PP
+The --fzf mode lists all commits and dates. An optional short or full commit
+hash is selected initially. The preview pane renders a QR code directly as
+ANSI terminal text and shows the provider link and commit details.
+.PP
+Empty date spans are displayed as date ranges. Short spans use two rows
+of parallel arrows; longer spans use four rows. Date and range glyphs use
+the Solarized Dark palette.
+.PP
+In OSC 8 capable terminals, clicking a commit hash opens the corresponding
+GitHub, GitLab, or Bitbucket commit page.
+.SH OPTIONS
+.TP
+.B AUTHOR_EMAIL
+Filter commits by the specified author email address.
+.TP
+.B COMMIT_HASH
+Filter to one commit using its short or full hexadecimal hash.
+.TP
+.B \-\-fzf [COMMIT_HASH]
+Browse all commits and dates in fzf. If supplied, COMMIT_HASH is selected
+initially. The right preview pane shows a text QR code, provider URL, and
+commit details.
+.TP
+.B \-h, \-\-help
+Print a short usage summary and exit.
+.TP
+.B \-m, \-\-manpage, \-\-man
+Open this manual page in the terminal pager selected by the system's
+.B man
+configuration.
+.SH ENVIRONMENT
+.TP
+.B NO_COLOR
+Disable report ANSI colors when set. The QR preview retains its contrast
+colors for scanning.
+.TP
+.B MANPAGER, PAGER
+Select the pager used by
+.B man .
+.SH DEPENDENCIES
+The interactive browser requires fzf and LuaJIT. QR previews use the
+libqrencode shared library directly; no QR command-line tool or image file
+is used.
+.SH NOTES
+Run the script from inside a Git repository. The report includes the first
+day of the following month, matching the original date range behavior.
