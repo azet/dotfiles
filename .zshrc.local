@@ -295,10 +295,6 @@ export __dot_alias_path="${HOME}/dotfiles/aliases"
   done
 }
 
-ZSH_AUTOSUGGEST_ACCEPT_WIDGETS=()
-ZSH_AUTOSUGGEST_PARTIAL_ACCEPT_WIDGETS=()
-ZSH_AUTOSUGGEST_EXECUTE_WIDGETS=()
-
 # prezto in case of prezto only operation (znap preferred as of 2026)
 #zstyle ':prezto:load' pmodule 'environment' 'terminal' 'archive' 'command-not-found' 'homebrew' 'osx' 'python' 'rsync' 'screen' 'tmux' 'ssh' 'utility'
 
